@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Narayanpur House Rent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>NARAYANPUR HOUSE RENT</h1>
+        <p class="date">Date: {{ data.date_time }}</p>
+
+        <form method="POST">
+            <label>FLOOR</label>
+            <input type="text" name="floor" value="{{ data.floor }}">
+
+            <label>ROOM</label>
+            <input type="text" name="room" value="{{ data.room }}">
+
+            <label>PREVIOUS UNIT</label>
+            <input type="number" name="prev_unit" value="{{ data.prev_unit }}">
+
+            <label>PRESENT UNIT</label>
+            <input type="number" name="curr_unit" value="{{ data.curr_unit }}">
+
+            <label>RATE PER UNIT</label>
+            <input type="number" name="rate" value="{{ data.rate }}">
+
+            <label>RENT</label>
+            <input type="number" name="rent" value="{{ data.rent }}">
+
+            <label>DUE</label>
+            <input type="number" name="due" value="{{ data.due }}">
+
+            <label>ADVANCE</label>
+            <input type="number" name="advance" value="{{ data.advance }}">
+
+            <button type="submit">CALCULATE TOTAL</button>
+        </form>
+
+        <h2>Total: ₹ {{ data.total }}</h2>
+
+        <button type="button" id="saveBtn">SAVE BILL</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("saveBtn").addEventListener("click", function() {
+    const container = document.querySelector(".container");
+
+    html2canvas(container).then(function(canvas) {
+        const link = document.createElement("a");
+        link.download = "Rent_Bill_{{ data.date_time | replace(' ', '_') }}.jpg";
+        link.href = canvas.toDataURL("image/jpeg", 1.0);
+        link.click();
+    });
+});
+</script>
+    </div>
+</body>
+</html>
