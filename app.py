@@ -14,34 +14,34 @@ def home():
     data = {
         "floor": "",
         "room": "",
-        "prev_unit": 0,
-        "curr_unit": 0,
-        "rate": 0,
-        "rent": 0,
-        "due": 0,
-        "advance": 0,
-        "total": 0,
+        "prev_unit": "",
+        "curr_unit": "",
+        "rate": "",
+        "rent": "",
+        "due": "",
+        "advance": "",
+        "total": "",
         "date_time": datetime.now().strftime("%d-%m-%Y %H:%M:%S")
     }
 
     if request.method == "POST":
         try:
-            data["floor"] = request.form.get("floor", "")
-            data["room"] = request.form.get("room", "")
-            data["prev_unit"] = request.form.get("prev_unit", 0)
-            data["curr_unit"] = request.form.get("curr_unit", 0)
-            data["rate"] = request.form.get("rate", 0)
-            data["rent"] = request.form.get("rent", 0)
-            data["due"] = request.form.get("due", 0)
-            data["advance"] = request.form.get("advance", 0)
+            data["floor"] = request.form.get("floor")
+            data["room"] = request.form.get("room")
+            data["prev_unit"] = request.form.get("prev_unit")
+            data["curr_unit"] = request.form.get("curr_unit")
+            data["rate"] = request.form.get("rate")
+            data["rent"] = request.form.get("rent")
+            data["due"] = request.form.get("due")
+            data["advance"] = request.form.get("advance")
 
             # Convert to float for calculation
-            prev_unit = float(data["prev_unit"] or 0)
-            curr_unit = float(data["curr_unit"] or 0)
-            rate = float(data["rate"] or 0)
-            rent_val = float(data["rent"] or 0)
-            due = float(data["due"] or 0)
-            advance = float(data["advance"] or 0)
+            prev_unit = float(data["prev_unit"])
+            curr_unit = float(data["curr_unit"])
+            rate = float(data["rate"])
+            rent_val = float(data["rent"])
+            due = float(data["due"])
+            advance = float(data["advance"])
 
             units, electricity, total = calculate_rent(prev_unit, curr_unit, rate, rent_val, due, advance)
             data["total"] = total
